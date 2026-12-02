@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 4rem auto; padding: 0 1rem; }
+    form { display: grid; gap: .75rem; margin-bottom: 2rem; }
+    input, button { font: inherit; padding: .7rem; }
+    button { cursor: pointer; }
+    .message { min-height: 1.5rem; }
+    .error { color: #b00020; }
+    .success { color: #176b2c; }
+  </style>
+</head>
+<body>
+  <h1>Account access</h1>
+
+  <p id="message" class="message" role="status"></p>
+
+  <h2>Log in</h2>
+  <form id="login-form">
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Log in</button>
+  </form>
+
+  <h2>Create an account</h2>
+  <form id="register-form">
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button type="submit">Create account</button>
+  </form>
+
+  <button id="logout-button" type="button">Log out</button>
+  <script src="/auth.js" defer></script>
+</body>
+</html>
