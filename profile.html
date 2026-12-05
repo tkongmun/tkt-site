@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile | TKT Maths Tutoring</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--grid:rgba(31,122,77,.1);--ink:#14231c;--muted:#5a6b62;--paper:#fff;--line:#dde7e1;--btn:#1f7a4d;--btn-fg:#fff;--hi:#c8f0d8;--hi-fg:#0d3b24;--margin:#1f7a4d;--busy:#eef4f0;box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh}
+h1,h2,.mark{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;letter-spacing:-.02em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+header{max-width:960px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.mark{font-weight:800;font-size:1.25rem}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:4px}nav a:hover,nav a.on{background:var(--hi);color:var(--hi-fg)}
+main{max-width:960px;margin:0 auto;padding:20px 24px 72px}.card{max-width:600px;margin:36px auto 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--margin);padding:28px;box-shadow:6px 6px 0 var(--hi)}
+h1{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1.02;font-weight:800;margin:0 0 12px}h2{font-size:1.5rem;line-height:1.1;font-weight:800;margin:28px 0 12px}p{margin:0 0 16px;max-width:34em}.muted{color:var(--muted)}
+.profile-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.profile-label{font-weight:600}.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--busy);font-size:.9rem}.approved{background:var(--hi);color:var(--hi-fg)}
+form{display:grid;gap:8px}label{display:flex;gap:8px;align-items:center;font-weight:500;padding:5px 0}input[type=checkbox]{accent-color:var(--btn);width:18px;height:18px}.btn{display:inline-block;background:var(--btn);color:var(--btn-fg);padding:13px 24px;border-radius:4px;text-decoration:none;font:600 1rem "Instrument Sans",system-ui,sans-serif;border:0;cursor:pointer;margin-top:10px}.btn.secondary{background:var(--busy);color:var(--ink);border:1px solid var(--line)}
+.message{min-height:1.6rem;color:var(--muted)}.error{color:#a32626}.success{color:var(--margin)}.back{color:var(--ink);font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+@media (max-width:600px){.card{margin-top:20px;padding:22px}.profile-row{display:block}.profile-row strong{display:block;margin-top:4px}}
+</style>
+</head>
+<body>
+<header><a class="mark" href="/" aria-label="Home">TKT</a><nav aria-label="Pages"><a href="/">Home</a><a href="/pricing">Pricing</a><a href="/#booking">Book a session</a><a href="/#resources">Student resources</a><a class="on" href="/profile">Profile</a><a href="/login">Login</a></nav></header>
+<main><section class="card" aria-labelledby="profile-title">
+<a class="back" href="/">← Back to TKT</a>
+<h1 id="profile-title">Your profile</h1>
+<p class="muted">Your approved class access is managed here. You may request a different year level or subject below.</p>
+<p id="message" class="message" role="status"></p>
+<div class="profile-row"><span class="profile-label">Email</span><strong id="email">Loading…</strong></div>
+<div class="profile-row"><span class="profile-label">Account status</span><strong id="approved" class="pill">Loading…</strong></div>
+<div class="profile-row"><span class="profile-label">Approved groups</span><strong id="groups">Loading…</strong></div>
+<h2>Request group access</h2>
+<form id="group-request-form">
+<label><input type="checkbox" name="groups" value="Year 7-10"> Year 7-10</label>
+<label><input type="checkbox" name="groups" value="General 1/2"> General 1/2</label>
+<label><input type="checkbox" name="groups" value="General 3/4"> General 3/4</label>
+<label><input type="checkbox" name="groups" value="Methods 1/2"> Methods 1/2</label>
+<label><input type="checkbox" name="groups" value="Methods 3/4"> Methods 3/4</label>
+<button class="btn" type="submit">Submit access request</button>
+</form>
+<button id="logout-button" class="btn secondary" type="button">Log out</button>
+</section></main>
+<script>
+(function(){
+  const token=localStorage.getItem('tkt_auth_token');
+  let currentUser=JSON.parse(localStorage.getItem('tkt_user_record')||'null');
+  const msg=document.getElementById('message');
+  const show=(text,type='')=>{msg.textContent=text;msg.className='message '+type};
+  const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+  const setProfile=(user)=>{
+    currentUser=user;
+    document.getElementById('email').textContent=user.email||'Not available';
+    const approved=document.getElementById('approved');
+    approved.textContent=user.approved?'Approved':'Pending approval';
+    approved.className='pill '+(user.approved?'approved':'');
+    const groups=Array.isArray(user.groups)?user.groups:[];
+    document.getElementById('groups').textContent=groups.length?groups.join(', '):'No approved groups yet';
+    localStorage.setItem('tkt_user_record',JSON.stringify(user));
+  };
+  if(!token){location.href='/login?next='+encodeURIComponent('/profile');return}
+  fetch('/api/collections/users/auth-refresh',{method:'POST',headers})
+    .then(r=>r.ok?r.json():Promise.reject(new Error('Session expired')))
+    .then(data=>setProfile(data.record))
+    .catch(()=>{
+      if(currentUser?.id){setProfile(currentUser);return}
+      location.href='/login?next='+encodeURIComponent('/profile');
+    });
+  document.getElementById('group-request-form').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const requestedGroups=[...document.querySelectorAll('input[name="groups"]:checked')].map(x=>x.value);
+    if(!requestedGroups.length){show('Select at least one group.','error');return}
+    try{
+      const r=await fetch('/api/collections/student_requests/records',{method:'POST',headers,body:JSON.stringify({student:currentUser.id,requestedGroups,status:'pending'})});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(data.message||'The request could not be submitted.');
+      show('Your access request was submitted for approval.','success');
+    }catch(err){show(err.message,'error')}
+  });
+  document.getElementById('logout-button').addEventListener('click',()=>{localStorage.removeItem('tkt_auth_token');localStorage.removeItem('tkt_user_record');location.href='/'});
+})();
+</script>
+</body>
+</html>

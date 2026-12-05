@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing | TKT Maths Tutoring</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--grid:rgba(31,122,77,.1);--ink:#14231c;--muted:#5a6b62;--paper:#fff;--line:#dde7e1;--btn:#1f7a4d;--btn-fg:#fff;--hi:#c8f0d8;--hi-fg:#0d3b24;--margin:#1f7a4d;--busy:#eef4f0;box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh}
+h1,h2,.mark{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;letter-spacing:-.02em}a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+header{max-width:960px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.mark{font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:4px}nav a:hover,nav a.on{background:var(--hi);color:var(--hi-fg)}
+main{max-width:960px;margin:0 auto;padding:24px 24px 72px}.intro{max-width:650px;margin:30px auto 0;text-align:center}h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;font-weight:800;margin:0 0 14px}.intro p{color:var(--muted);margin:0 auto;max-width:38em}
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:760px;margin:42px auto 0}.price-card{min-height:280px;display:flex;flex-direction:column;justify-content:space-between;padding:28px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--margin);box-shadow:7px 7px 0 var(--hi)}.price-card h2{font-size:1.65rem;line-height:1.1;margin:0 0 12px}.price-card p{color:var(--muted);margin:0}.price{font:800 clamp(2rem,5vw,3.2rem)/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--margin);margin-top:28px}.price small{font:600 1rem "Instrument Sans",system-ui,sans-serif;color:var(--muted)}.back{display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;margin-bottom:8px}.back:hover{text-decoration:underline}
+@media (max-width:760px){header{padding:18px 16px;align-items:flex-start}nav{width:100%;gap:4px}nav a{padding:7px 9px}main{padding:16px 16px 56px}.intro{margin-top:20px}.price-grid{grid-template-columns:1fr;margin-top:28px}.price-card{min-height:220px;padding:22px}}
+.booking-cta{display:flex;justify-content:center;margin:32px auto 0}.booking-cta a{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--btn-fg);text-decoration:none;font-weight:700;padding:12px 26px;border-radius:6px;box-shadow:4px 4px 0 var(--hi)}.booking-cta a:hover{filter:brightness(.92)}
+</style>
+</head>
+<body>
+<header><a class="mark" href="/" aria-label="Home">TKT</a><nav aria-label="Pages"><a href="/">Home</a><a class="on" href="/pricing">Pricing</a><a href="/#booking">Book a session</a><a href="/#resources">Student resources</a><a href="/profile">Profile</a><a href="/login">Login</a></nav></header>
+<main>
+<section class="intro" aria-labelledby="pricing-title">
+<a class="back" href="/">← Back to TKT</a>
+<h1 id="pricing-title">Pricing</h1>
+<p>Choose the option that works best for your learning goals.</p>
+</section>
+<section class="price-grid" aria-label="Tutoring prices">
+<article class="price-card"><div><h2>Single lesson</h2><p>One tutoring lesson.</p></div><div class="price">$50 <small>/hr</small></div></article>
+<article class="price-card"><div><h2>Term Package</h2><p>A 10 lesson term package for consistent progress at a discounted rate.</p></div><div class="price">$450 <small>for 10 lessons</small></div></article>
+</section>
+<div class="booking-cta"><a href="/#booking">Book now</a></div>
+</main>
+</body>
+</html>
